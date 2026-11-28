@@ -71,6 +71,8 @@ def add_notice(body: str, host: str, mode: str = "redact", path: str = "") -> st
     elif "instructions" in obj and isinstance(obj["instructions"], str):
         obj["instructions"] = _append_text(obj["instructions"], text)
     elif "systemInstruction" in obj or isinstance(obj.get("contents"), list):
+        if "cachedContent" in obj:
+            return body
         instruction = obj.get("systemInstruction") or {"parts": []}
         parts = instruction.get("parts")
         if not isinstance(parts, list):

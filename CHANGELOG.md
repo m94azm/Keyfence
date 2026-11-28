@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Gemini requests with `cachedContent` no longer get a system prompt notice.
+  The system instruction belongs to the cache, so adding `systemInstruction`
+  to the request violates the cached request contract (issue #296).
 - A held placeholder prefix stays inside the chat completion choice it came from.
   With `n > 1` and one choice per chunk, both choices sat at position 0 of their
   own chunk and shared one hold, so the held text moved into the other choice; a

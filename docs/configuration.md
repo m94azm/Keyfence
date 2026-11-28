@@ -121,12 +121,14 @@ on Bedrock and Vertex AI (a body with `anthropic_version`, or a path under
 Vertex AI's `publishers/anthropic/`), Bedrock Converse (a `{"text": ...}`
 block in `system`), OpenAI chat (a leading system message, or the existing
 one extended) and Responses `instructions`, Gemini `systemInstruction` (a
-body with `contents`). The shape comes from the body and the request path.
+  body with `contents`). The shape comes from the body and the request path.
 The host decides only two things: a `messages` body without `system` on
 Anthropic's API gets `system`, and one on Bedrock is left alone, as are
 other Bedrock bodies for models whose shape keyfence does not know, such
 as Llama's `prompt`. Other bodies are left alone too. Clean requests are
-never touched. Set `notice: false` to disable.
+never touched. Gemini requests with `cachedContent` are also left without a
+notice: their system instruction belongs to the cache and cannot be added
+to the request. Set `notice: false` to disable.
 
 ## Other behaviour
 
